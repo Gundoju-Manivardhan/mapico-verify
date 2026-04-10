@@ -1,0 +1,5 @@
+{
+  "name": "Mapico Verify",
+  "description": "AI Document Forensics web application for detecting deepfakes, tampering, and forgeries in identity documents.",
+  "requestFramePermissions": ["camera", "microphone"]
+}
