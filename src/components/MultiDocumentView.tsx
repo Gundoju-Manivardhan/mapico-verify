@@ -56,6 +56,26 @@ export function MultiDocumentView() {
     }
   };
 
+  const handleTrySample = () => {
+    const mockResult: MultiAnalysisResult = {
+      consistencyScore: 91,
+      verdict: "Match",
+      findings: [
+        { field: "Name", status: "success", details: "Name 'John A. Smith' matches across all documents with only minor formatting differences." },
+        { field: "DOB", status: "success", details: "Date of birth 14/03/1990 is consistent across all uploaded documents." },
+        { field: "Face", status: "success", details: "Biometric face matching shows 94% similarity across photo IDs — likely the same individual." },
+        { field: "ID Number", status: "warning", details: "Minor formatting difference in ID numbers (dash vs no-dash variant). Not a mismatch." },
+        { field: "Address", status: "success", details: "Residential address on Passport and Driver's License are consistent." }
+      ],
+      extractedData: [
+        { fileName: "sample_passport.jpg", name: "John A. Smith", dob: "14/03/1990", idNumber: "US-123456789" },
+        { fileName: "sample_drivers_license.jpg", name: "John Smith", dob: "14/03/1990", idNumber: "DL-987654321" }
+      ]
+    };
+    setAnalysisResult(mockResult);
+    setShowResults(true);
+  };
+
   const reset = () => {
     setSelectedFiles([]);
     setShowResults(false);
@@ -174,6 +194,17 @@ export function MultiDocumentView() {
                 <p className="text-center text-[10px] text-orange-400 mt-2">Add at least one more document to compare</p>
               )}
             </div>
+          </div>
+
+          {/* Try Sample */}
+          <div className="mt-6 flex justify-center">
+            <button
+              onClick={handleTrySample}
+              className="px-8 py-4 rounded-xl border border-white/10 bg-white/5 text-white font-medium hover:bg-white/10 hover:border-white/20 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              <FileText className="w-5 h-5 text-gray-400" />
+              Try Sample
+            </button>
           </div>
         </div>
       )}

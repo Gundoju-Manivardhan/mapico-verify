@@ -143,6 +143,29 @@ export function VideoKYCView() {
     setAnalysisResult(null);
   };
 
+  const handleTrySample = () => {
+    const sampleUrl = "https://assets.mixkit.co/videos/preview/mixkit-man-looking-at-his-smartphone-in-the-dark-34441-large.mp4";
+    setVideoUrl(sampleUrl);
+    const mockResult = {
+      trustScore: 87,
+      verdict: "Authentic",
+      metrics: [
+        { label: "Face Liveness", score: 92 },
+        { label: "Audio Deepfake", score: 88 },
+        { label: "Lip Sync Consistency", score: 85 },
+        { label: "ID Match", score: 82 }
+      ],
+      findings: [
+        { status: "success", details: "Natural eye blinking patterns detected with consistent micro-expressions throughout the recording." },
+        { status: "success", details: "Audio analysis shows no signs of AI voice synthesis or deepfake manipulation." },
+        { status: "success", details: "Lip movement is synchronized with audio track within acceptable thresholds." },
+        { status: "warning", details: "Minor compression artifacts detected, but consistent with standard video encoding — not indicative of tampering." }
+      ]
+    };
+    setAnalysisResult(mockResult);
+    setShowResults(true);
+  };
+
   return (
     <div className="flex-1 flex flex-col p-6 max-w-[1600px] mx-auto w-full">
       <div className="mb-8">
@@ -184,6 +207,17 @@ export function VideoKYCView() {
                 Start Camera
               </button>
             </div>
+          </div>
+
+          {/* Try Sample */}
+          <div className="mt-6 flex justify-center">
+            <button
+              onClick={handleTrySample}
+              className="px-8 py-4 rounded-xl border border-white/10 bg-white/5 text-white font-medium hover:bg-white/10 hover:border-white/20 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              <Play className="w-5 h-5 text-gray-400" />
+              Try Sample
+            </button>
           </div>
         </div>
       )}
